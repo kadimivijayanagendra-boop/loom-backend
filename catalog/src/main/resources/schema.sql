@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS product (
+  id VARCHAR(80) PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  category VARCHAR(40) NOT NULL,
+  description VARCHAR(500) NOT NULL,
+  price BIGINT NOT NULL CHECK (price > 0),
+  stock INTEGER NOT NULL CHECK (stock >= 0),
+  image VARCHAR(1000) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reservation (
+  id UUID PRIMARY KEY,
+  request_json CLOB NOT NULL,
+  invoice_json CLOB NOT NULL
+);
+CREATE TABLE IF NOT EXISTS catalog_init (id INT PRIMARY KEY);
